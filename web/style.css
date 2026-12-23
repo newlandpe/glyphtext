@@ -32,8 +32,7 @@ button {
 button:hover:enabled { background: #6b76b0; color: #ffffa0; }
 button:active:enabled { border-color: #444 #bbb #bbb #444; }
 button:disabled { cursor: default; color: #bbb; background: #555; }
-/* One highlight: fields show it on any focus, other controls on keyboard focus. */
-:focus-visible, input:not([type=checkbox], [type=file]):focus, select:focus { outline: 3px solid #ffff55 !important; }
+:focus-visible { outline: 3px solid #ffff55 !important; }
 #swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
 #swatches button[aria-pressed=true] { outline: 4px solid #fff; }
 .slot, #picker { background: #8b8b8b; border: 4px solid; border-color: #373737 #fff #fff #373737; }
@@ -68,17 +67,3 @@ input[type=color] { cursor: pointer; }
 ::-webkit-color-swatch-wrapper { padding: 0; }
 ::-webkit-color-swatch { border: 0; border-radius: 0; }
 ::-moz-color-swatch { border: 0; border-radius: 0; }
-
-/* The open list can be styled only where base-select is supported. */
-@supports (appearance: base-select) {
-  select, ::picker(select) { appearance: base-select; }
-  select { display: flex; align-items: center; }
-  select:open { outline: 3px solid #ffff55; }
-  select::picker-icon { display: none; }
-  ::picker(select) { margin-top: 4px; padding: 0; background: #000; border: 3px solid #a0a0a0; border-radius: 0; }
-  option { min-height: 36px; padding: 4px 10px; }
-  option::checkmark { display: none; }
-  option:checked { background: #555; }
-  option:hover, option:focus { background: #6b76b0; color: #ffffa0; }
-  option:focus-visible { outline: none !important; }
-}
