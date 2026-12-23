@@ -41,6 +41,17 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 
 Colors: `red`, `orange`, `yellow`, `lime`, `green`, `aqua`, `cyan`, `blue`, `purple`, `pink`, `gray`, `white`.
 
+## Web interface
+
+The same code runs in the browser through [Pyodide](https://pyodide.org). To try it locally:
+
+```bash
+python3 web/build.py
+python3 -m http.server -d _site
+```
+
+Pushes to `main` deploy it to GitHub Pages (set **Settings → Pages → Source** to **GitHub Actions**).
+
 ## Font
 
 Letters are drawn in `fonts/default.txt`: `#` is a pixel, `.` is empty space. To change a letter, edit its rows; no code changes are needed.
