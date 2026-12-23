@@ -62,7 +62,8 @@ def layout(glyphs, spacing=0):
         offset = 0
         if previous:
             left = offsets[-1] + previous.width + 1
-            while left - 1 > offsets[-1] and fits(left - 1):
+            # A space has no pixels and always keeps its full width.
+            while pixels and left - 1 > offsets[-1] and fits(left - 1):
                 left -= 1
             offset = left + spacing
         offsets.append(offset)
