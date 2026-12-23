@@ -18,8 +18,10 @@ async function init() {
     const button = document.createElement("button");
     button.style.background = hex;
     button.dataset.hex = hex;
-    button.title = name;
-    button.setAttribute("aria-label", name);
+    button.dataset.i18nTitle = `color_${name}`;
+    button.dataset.i18nAriaLabel = `color_${name}`;
+    button.title = t(`color_${name}`);
+    button.setAttribute("aria-label", button.title);
     button.onclick = () => { $("color").value = hex; update(); };
     $("swatches").append(button);
   }
@@ -62,9 +64,9 @@ function update() {
     URL.revokeObjectURL($("preview").src);
     $("preview").src = URL.createObjectURL(new Blob([pngBytes(1)], { type: "image/png" }));
     $("preview").style.width = `${label.width * 6}px`;
-    $("status").textContent = `Size: ${label.width}×${label.height} px`;
+    show($("status"), "size", { width: label.width, height: label.height });
   } catch (error) {
-    $("status").textContent = message(error);
+    showRaw($("status"), message(error));
   }
   $("preview").hidden = !label;
   $("download").disabled = !label;
@@ -100,7 +102,7 @@ $("sheet").onchange = async () => {
   sheetName = file.name;
   showSheet(new Uint8Array(await file.arrayBuffer()));
   $("result").hidden = true;
-  $("sheetStatus").textContent = "";
+  showRaw($("sheetStatus"), "");
   mark();
   update();
 };
@@ -116,7 +118,7 @@ $("sheetView").onclick = (event) => {
 $("insert").onclick = () => {
   $("result").hidden = true;
   if (!/^[0-9a-f]{2}$/i.test($("cell").value)) {
-    $("sheetStatus").textContent = "Cell: two hex digits, e.g. A3";
+    show($("sheetStatus"), "cellError");
     return;
   }
   try {
@@ -131,14 +133,14 @@ $("insert").onclick = () => {
     $("chars").textContent = codes.join(" ");
     $("chars").dataset.chars = chars;
     $("result").hidden = false;
-    $("sheetStatus").textContent = "Sheet updated";
+    show($("sheetStatus"), "updated");
   } catch (error) {
-    $("sheetStatus").textContent = message(error);
+    showRaw($("sheetStatus"), message(error));
   }
 };
 
 $("copy").onclick = () => navigator.clipboard.writeText($("chars").dataset.chars).then(
-  () => { $("sheetStatus").textContent = "Characters copied"; },
-  () => { $("sheetStatus").textContent = "The browser blocked copying"; });
+  () => { show($("sheetStatus"), "copied"); },
+  () => { show($("sheetStatus"), "copyBlocked"); });
 
-init().catch((error) => { $("status").textContent = `Failed to load: ${error.message}. Reload the page.`; });
+init().catch((error) => { show($("status"), "loadFailed", { error: error.message }); });

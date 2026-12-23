@@ -11,37 +11,38 @@
 <main>
   <h1>glyphtext</h1>
   <section class="panel">
-    <label>Label text <input id="text" value="Shop" maxlength="64"></label>
-    <div id="swatches" role="group" aria-label="Color"></div>
+    <label><span data-i18n="labelText">Label text</span> <input id="text" value="Shop" data-i18n-value="sample" maxlength="64"></label>
+    <div id="swatches" role="group" aria-label="Color" data-i18n-aria-label="color"></div>
     <div class="row">
-      <label>Custom color <input type="color" id="color" value="#ff8a00"></label>
-      <label class="check"><input type="checkbox" id="useGradient"> Gradient</label>
-      <label>Bottom color <input type="color" id="gradient" value="#ff4000"></label>
+      <label><span data-i18n="customColor">Custom color</span> <input type="color" id="color" value="#ff8a00"></label>
+      <label class="check"><input type="checkbox" id="useGradient"> <span data-i18n="gradient">Gradient</span></label>
+      <label><span data-i18n="bottomColor">Bottom color</span> <input type="color" id="gradient" value="#ff4000"></label>
     </div>
     <div class="row">
-      <label>Font <select id="font"><option value="default">Default</option><option value="runes">Runes</option></select></label>
-      <label>Spacing <input type="number" id="spacing" value="0" min="0" max="8"></label>
-      <label>Scale <input type="number" id="scale" value="8" min="1" max="32"></label>
-      <label class="check"><input type="checkbox" id="shadow" checked> Shadow</label>
+      <label><span data-i18n="font">Font</span> <select id="font"><option value="default" data-i18n="fontDefault">Default</option><option value="runes" data-i18n="fontRunes">Runes</option></select></label>
+      <label><span data-i18n="spacing">Spacing</span> <input type="number" id="spacing" value="0" min="0" max="8"></label>
+      <label><span data-i18n="scale">Scale</span> <input type="number" id="scale" value="8" min="1" max="32"></label>
+      <label class="check"><input type="checkbox" id="shadow" checked> <span data-i18n="shadow">Shadow</span></label>
     </div>
-    <div class="slot"><img id="preview" alt="Label preview" hidden></div>
-    <p id="status" role="status">Loading Python…</p>
-    <button id="download" disabled>Download PNG</button>
+    <div class="slot"><img id="preview" alt="Label preview" data-i18n-alt="preview" hidden></div>
+    <p id="status" role="status" data-i18n="loading">Loading Python…</p>
+    <button id="download" disabled data-i18n="download">Download PNG</button>
   </section>
   <section class="panel">
-    <h2>Insert into a glyph sheet</h2>
-    <label>Sheet, e.g. glyph_E0.png <input type="file" id="sheet" accept="image/png"></label>
-    <div id="picker" hidden><img id="sheetView" alt="Glyph sheet: click a cell"><span id="marker"></span></div>
+    <h2 data-i18n="insertTitle">Insert into a glyph sheet</h2>
+    <label><span data-i18n="sheet">Sheet, e.g. glyph_E0.png</span> <input type="file" id="sheet" accept="image/png"></label>
+    <div id="picker" hidden><img id="sheetView" alt="Glyph sheet: click a cell" data-i18n-alt="sheetView"><span id="marker"></span></div>
     <div class="row">
-      <label>Cell <input id="cell" value="00" maxlength="2" size="3"></label>
-      <label class="check"><input type="checkbox" id="force"> Overwrite used cells</label>
+      <label><span data-i18n="cell">Cell</span> <input id="cell" value="00" maxlength="2" size="3"></label>
+      <label class="check"><input type="checkbox" id="force"> <span data-i18n="force">Overwrite used cells</span></label>
     </div>
-    <button id="insert" disabled>Insert and download</button>
+    <button id="insert" disabled data-i18n="insert">Insert and download</button>
     <p id="sheetStatus" role="status"></p>
-    <div class="row" id="result" hidden><output id="chars"></output><button id="copy">Copy characters</button></div>
+    <div class="row" id="result" hidden><output id="chars"></output><button id="copy" data-i18n="copy">Copy characters</button></div>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
