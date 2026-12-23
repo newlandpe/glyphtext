@@ -1,5 +1,7 @@
 # glyphtext
 
+[![Deploy web interface](https://github.com/newlandpe/glyphtext/actions/workflows/deploy.yml/badge.svg)](https://github.com/newlandpe/glyphtext/actions/workflows/deploy.yml)
+
 A CLI generator of pixel text labels for Minecraft: Bedrock Edition glyph sheets. It supports the Ukrainian, English and Russian alphabets, digits and basic punctuation. Text is always rendered in uppercase.
 
 ![glyphtext label examples](preview.png)
