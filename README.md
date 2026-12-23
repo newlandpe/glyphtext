@@ -51,3 +51,15 @@ A sheet is a grid of 16×16 cells. Cell `31` in `glyph_E0.png` corresponds to th
 
 > [!WARNING]
 > Without `-o`, `--into` modifies the sheet in place. Make a backup first.
+
+## Contributing
+
+Contributions are welcome and appreciated! Here's how you can contribute:
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+Please make sure to update tests as appropriate and adhere to the existing coding style.
