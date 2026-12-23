@@ -18,6 +18,11 @@ class Glyph:
     def width(self):
         return len(self.body[0])
 
+    def free_cells(self):
+        """Body cells marked '-': a neighbouring letter may move into them."""
+        return {(x, ACCENT_ROWS + y) for y, row in enumerate(self.body)
+                for x, mark in enumerate(row) if mark == "-"}
+
     def pixels(self):
         """Pixel coordinates of the letter relative to the top of the line."""
         parts = ((ACCENT_ROWS, self.body),
