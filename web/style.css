@@ -2,7 +2,7 @@
 [hidden] { display: none !important; }
 body {
   margin: 0; padding: 24px 12px; color: #2b2b2b;
-  font: 18px/1.4 "Pixelify Sans", monospace;
+  font: 20px/1.4 "Tiny5", monospace;
   /* dirt blocks */
   background: #5a3f2b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'%3E%3Cpath fill='%23795539' d='M0 8h8v8H0zM24 0h8v8h-8zM40 24h8v8h-8zM16 40h8v8h-8zM56 48h8v8h-8z'/%3E%3Cpath fill='%23402c1e' d='M8 24h8v8H8zM48 8h8v8h-8zM32 48h8v8h-8zM0 56h8v8H0z'/%3E%3C/svg%3E");
 }
