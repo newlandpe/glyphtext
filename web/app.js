@@ -14,8 +14,7 @@ async function init() {
   }
   py.runPython("import sys; sys.path.insert(0, '.')");
   bridge = py.pyimport("bridge");
-  const colors = py.pyimport("glyphlib.palette").COLORS.toJs();
-  for (const [name, hex] of colors) {
+  for (const [name, hex] of JSON.parse(bridge.colors())) {
     const button = document.createElement("button");
     button.style.background = hex;
     button.dataset.hex = hex;

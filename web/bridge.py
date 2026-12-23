@@ -1,4 +1,5 @@
 """Browser entry points around glyphlib, called from app.js."""
+import json
 from io import BytesIO
 from pathlib import Path
 
@@ -6,8 +7,12 @@ from PIL import Image
 
 from glyphlib import sheet
 from glyphlib.font import load_font
-from glyphlib.palette import parse_color
+from glyphlib.palette import COLORS, parse_color
 from glyphlib.render import render
+
+def colors():
+    """JSON keeps the order and does not depend on Pyodide's dict conversion."""
+    return json.dumps(list(COLORS.items()))
 
 def make_label(text, color, gradient, spacing, shadow, font):
     if not text.strip():
