@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glyphtext</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>glyphtext</h1>
+  <section class="panel">
+    <label>Текст напису <input id="text" value="Крамниця" maxlength="64"></label>
+    <div id="swatches" role="group" aria-label="Колір"></div>
+    <div class="row">
+      <label>Свій колір <input type="color" id="color" value="#ff8a00"></label>
+      <label class="check"><input type="checkbox" id="useGradient"> Градієнт</label>
+      <label>Нижній колір <input type="color" id="gradient" value="#ff4000"></label>
+    </div>
+    <div class="row">
+      <label>Шрифт <select id="font"><option value="default">Звичайний</option><option value="runes">Руни</option></select></label>
+      <label>Відступ <input type="number" id="spacing" value="0" min="0" max="8"></label>
+      <label>Масштаб <input type="number" id="scale" value="8" min="1" max="32"></label>
+      <label class="check"><input type="checkbox" id="shadow" checked> Тінь</label>
+    </div>
+    <div class="slot"><img id="preview" alt="Попередній перегляд напису" hidden></div>
+    <p id="status" role="status">Завантаження Python…</p>
+    <button id="download" disabled>Завантажити PNG</button>
+  </section>
+  <section class="panel">
+    <h2>Вставити в аркуш гліфів</h2>
+    <label>Аркуш, наприклад glyph_E0.png <input type="file" id="sheet" accept="image/png"></label>
+    <div id="picker" hidden><img id="sheetView" alt="Аркуш гліфів: натисніть на клітинку"><span id="marker"></span></div>
+    <div class="row">
+      <label>Клітинка <input id="cell" value="00" maxlength="2" size="3"></label>
+      <label class="check"><input type="checkbox" id="force"> Перезаписати зайняті</label>
+    </div>
+    <button id="insert" disabled>Вставити й завантажити</button>
+    <p id="sheetStatus" role="status"></p>
+    <div class="row" id="result" hidden><output id="chars"></output><button id="copy">Копіювати символи</button></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
