@@ -1,6 +1,6 @@
-# '#' — піксель літери, '.' — порожньо.
-# 7 рядків тіла; '^' — рядок над літерою, '_' — під нею.
-# Після '=' символи з однаковою формою.
+# '#' is a letter pixel, '.' is empty.
+# 7 body rows; '^' is a row above the letter, '_' is a row below it.
+# After '=' come the characters that share a shape.
 
 = A А
 .####.

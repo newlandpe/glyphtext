@@ -1,4 +1,4 @@
-"""Малювання напису: заливка літер і тінь."""
+"""Label drawing: letter fill and shadow."""
 from PIL import Image
 from . import palette
 from .font import ACCENT_ROWS, BODY_HEIGHT, LINE_HEIGHT, load_font
@@ -38,9 +38,9 @@ def render(text, top_color, bottom_color=None, spacing=0, shadow=True, font=None
     glyphs = []
     for char in text.upper():
         if char not in font:
-            raise ValueError(f"Немає гліфа для символу: {char!r}")
+            raise ValueError(f"No glyph for character: {char!r}")
         glyphs.append(font[char])
-    advances = [g.width + 1 + spacing for g in glyphs]  # +1 — стовпець тіні
+    advances = [g.width + 1 + spacing for g in glyphs]  # +1 is the shadow column
     image = Image.new("RGBA", (sum(advances), LINE_HEIGHT))
     offset = 0
     for glyph, advance in zip(glyphs, advances):

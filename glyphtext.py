@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""glyphtext — піксельні написи для glyph-сторінок Minecraft Bedrock. Потрібен Pillow."""
+"""glyphtext — pixel text labels for Minecraft Bedrock glyph sheets. Requires Pillow."""
 import argparse
 
 from PIL import Image
@@ -10,19 +10,19 @@ from glyphlib.render import render
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("text", help="напис")
-    p.add_argument("-c", "--color", default="orange", help="назва або #RRGGBB")
-    p.add_argument("-g", "--gradient", help="другий (нижній) колір")
-    p.add_argument("-o", "--out", help="вихідний PNG")
-    p.add_argument("-s", "--scale", type=int, default=1, help="масштаб окремого PNG")
+    p.add_argument("text", help="label text")
+    p.add_argument("-c", "--color", default="orange", help="color name or #RRGGBB")
+    p.add_argument("-g", "--gradient", help="second (bottom) color")
+    p.add_argument("-o", "--out", help="output PNG")
+    p.add_argument("-s", "--scale", type=int, default=1, help="scale of the standalone PNG")
     p.add_argument("--spacing", type=int, default=0)
     p.add_argument("--no-shadow", action="store_true")
-    p.add_argument("--into", help="сторінка гліфів, напр. glyph_E0.png")
-    p.add_argument("--cell", help="клітинка: рядок і стовпець у hex, напр. A3")
-    p.add_argument("--force", action="store_true", help="перезаписати зайняті клітинки")
+    p.add_argument("--into", help="glyph sheet, e.g. glyph_E0.png")
+    p.add_argument("--cell", help="cell: row and column in hex, e.g. A3")
+    p.add_argument("--force", action="store_true", help="overwrite occupied cells")
     a = p.parse_args()
     if not a.text.strip():
-        p.error("порожній напис")
+        p.error("empty text")
     try:
         run(p, a)
     except ValueError as error:
@@ -39,11 +39,11 @@ def run(parser, args):
         return
     cell = args.cell or ""
     if len(cell) != 2 or any(c not in "0123456789abcdefABCDEF" for c in cell):
-        parser.error("з --into потрібен --cell, напр. --cell A3")
-    out = args.out or args.into  # без -o сторінка оновлюється на місці
+        parser.error("--into requires --cell, e.g. --cell A3")
+    out = args.out or args.into  # without -o the sheet is updated in place
     chars = sheet.insert(label, args.into, cell, out, args.force)
     print(f"{out}: {' '.join(f'U+{ord(c):04X}' for c in chars)}")
-    print(f"Для копіювання: {chars}")
+    print(f"Copy this: {chars}")
 
 if __name__ == "__main__":
     main()

@@ -1,1 +1,1 @@
-"""Піксельні написи для гліф-сторінок Minecraft: Bedrock Edition."""
+"""Pixel text labels for glyph sheets of Minecraft: Bedrock Edition."""

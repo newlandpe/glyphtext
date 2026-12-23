@@ -1,10 +1,10 @@
-"""Завантаження шрифту з текстового файлу."""
+"""Font loading from a text file."""
 from dataclasses import dataclass, field
 from pathlib import Path
 
 BODY_HEIGHT = 7
-ACCENT_ROWS = 2     # місце над літерою (Й, Ї, Ё, Ґ)
-DESCENDER_ROWS = 1  # місце під літерою (Ц, Щ, Д)
+ACCENT_ROWS = 2     # space above a letter (Й, Ї, Ё, Ґ)
+DESCENDER_ROWS = 1  # space below a letter (Ц, Щ, Д)
 LINE_HEIGHT = ACCENT_ROWS + BODY_HEIGHT + DESCENDER_ROWS
 DEFAULT_FONT = Path(__file__).resolve().parent.parent / "fonts" / "default.txt"
 
@@ -19,7 +19,7 @@ class Glyph:
         return len(self.body[0])
 
     def pixels(self):
-        """Координати пікселів літери відносно верху рядка."""
+        """Pixel coordinates of the letter relative to the top of the line."""
         parts = ((ACCENT_ROWS, self.body),
                  (ACCENT_ROWS - len(self.above), self.above),
                  (ACCENT_ROWS + BODY_HEIGHT, self.below))
