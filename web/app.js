@@ -62,7 +62,7 @@ function update() {
     URL.revokeObjectURL($("preview").src);
     $("preview").src = URL.createObjectURL(new Blob([pngBytes(1)], { type: "image/png" }));
     $("preview").style.width = `${label.width * 6}px`;
-    $("status").textContent = `Розмір: ${label.width}×${label.height} px`;
+    $("status").textContent = `Size: ${label.width}×${label.height} px`;
   } catch (error) {
     $("status").textContent = message(error);
   }
@@ -116,7 +116,7 @@ $("sheetView").onclick = (event) => {
 $("insert").onclick = () => {
   $("result").hidden = true;
   if (!/^[0-9a-f]{2}$/i.test($("cell").value)) {
-    $("sheetStatus").textContent = "Клітинка: дві шістнадцяткові цифри, наприклад A3";
+    $("sheetStatus").textContent = "Cell: two hex digits, e.g. A3";
     return;
   }
   try {
@@ -131,14 +131,14 @@ $("insert").onclick = () => {
     $("chars").textContent = codes.join(" ");
     $("chars").dataset.chars = chars;
     $("result").hidden = false;
-    $("sheetStatus").textContent = "Аркуш оновлено";
+    $("sheetStatus").textContent = "Sheet updated";
   } catch (error) {
     $("sheetStatus").textContent = message(error);
   }
 };
 
 $("copy").onclick = () => navigator.clipboard.writeText($("chars").dataset.chars).then(
-  () => { $("sheetStatus").textContent = "Символи скопійовано"; },
-  () => { $("sheetStatus").textContent = "Браузер не дозволив копіювання"; });
+  () => { $("sheetStatus").textContent = "Characters copied"; },
+  () => { $("sheetStatus").textContent = "The browser blocked copying"; });
 
-init().catch((error) => { $("status").textContent = `Не вдалося завантажити: ${error.message}. Оновіть сторінку.`; });
+init().catch((error) => { $("status").textContent = `Failed to load: ${error.message}. Reload the page.`; });
