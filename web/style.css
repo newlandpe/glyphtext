@@ -8,6 +8,7 @@ body {
 }
 main { max-width: 640px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 h1 { margin: 0; text-align: center; font-size: 56px; color: #fff; text-shadow: 5px 5px 0 #222; }
+#language { justify-self: end; }
 h2 { margin: 0; font-size: 22px; }
 .panel {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; background: #c6c6c6;

@@ -24,6 +24,7 @@ const LANGUAGES = {
       color: "Color",
       preview: "Label preview",
       sheetView: "Glyph sheet: click a cell",
+      language: "Language",
       sample: "Shop",
       size: "Size: {width}×{height} px",
       cellError: "Cell: two hex digits, e.g. A3",

@@ -89,9 +89,18 @@ function mark() {
   $("marker").style.left = `${parseInt(cell[1], 16) * 6.25}%`;
 }
 
+for (const [code, { name }] of Object.entries(LANGUAGES)) {
+  $("language").add(new Option(name, code));
+}
+$("language").value = language;
+$("language").onchange = () => {
+  setLanguage($("language").value);
+  update();
+};
+
 document.querySelector("main").addEventListener("input", (event) => {
   if (event.target.id === "cell") mark();
-  else if (event.target.id !== "sheet") update();
+  else if (!["sheet", "language"].includes(event.target.id)) update();
 });
 
 $("download").onclick = () => save(pngBytes(scaleValue()), "label.png");
