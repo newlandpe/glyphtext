@@ -7,12 +7,14 @@ from .render import glyphs_for, layout, mix
 
 def render_shape(text, style, top, font, spacing=0, shadow=True,
                  edge=None):
-    """'#' in the shape is the main color, '=' is the edge color, '.' is empty."""
+    """'#' in the shape is the main color, '-' is the lower face, '=' is the edge,
+    '.' is empty."""
     glyphs = glyphs_for(text, font)
     pixels, text_width = set(), 0
     for offset, glyph in zip(layout(glyphs, spacing), glyphs):
         pixels |= {(offset + x, y - ACCENT_ROWS) for x, y in glyph.pixels()}
         text_width = max(text_width, offset + glyph.width)
+    text_top = style.get("text_top", 0)
     if any(not 0 <= y < BODY_HEIGHT for _, y in pixels):
         raise ValueError("This font is too tall for the shape, use the compact font.")
 
@@ -20,7 +22,16 @@ def render_shape(text, style, top, font, spacing=0, shadow=True,
     padding, end = len(shape["left"][0]), len(shape["right"][0])
     width = padding + text_width + end
     image = Image.new("RGBA", (width, len(shape["left"])))
-    edge = edge or [tuple(round(v * style["edge_shade"]) for v in c) for c in top]
+    tones = {parse_color(main): [parse_color(c) for c in pair]
+             for main, pair in style.get("tones", {}).items()}
+
+    def derived(index, factor):
+        """A hand picked tone of each color, or the color darkened."""
+        return [tones[c][index] if c in tones
+                else tuple(round(v * factor) for v in c) for c in top]
+
+    lower = derived(0, style.get("lower_shade", 1))
+    edge = edge or derived(1, style["edge_shade"])
 
     def color(stops, x, y):
         horizontal = style["gradient"] == "horizontal"
@@ -32,9 +43,10 @@ def render_shape(text, style, top, font, spacing=0, shadow=True,
         row = left + (middle * text_width)[:text_width] + right
         for x, mark in enumerate(row):
             if mark != ".":
-                image.putpixel((x, y), color(edge if mark == "=" else top, x, y))
+                stops = {"=": edge, "-": lower}.get(mark, top)
+                image.putpixel((x, y), color(stops, x, y))
 
-    letters = {(x + padding, y) for x, y in pixels if x + padding < width}
+    letters = {(x + padding, y + text_top) for x, y in pixels if x + padding < width}
     if shadow:
         for x, y in letters:
             for side, spot in (("right", (x + 1, y)), ("below", (x, y + 1))):
