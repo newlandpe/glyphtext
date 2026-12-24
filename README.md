@@ -37,6 +37,7 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 | `-o`, `--out` | output file |
 | `-s`, `--scale` | scale of the standalone PNG |
 | `--font` | `default`, `runes`, `compact` or `wide` (default: set by the style) |
+| `--icon` | icon from `icons.txt` before the text, shape styles only; use `""` as text for the icon alone |
 | `--spacing` | extra space between letters, in pixels |
 | `--no-shadow` | disable the shadow |
 | `--into` | glyph sheet to insert the label into |
@@ -95,6 +96,14 @@ Pushes to `main` deploy it to GitHub Pages (set **Settings → Pages → Source*
 Letters are drawn in `fonts/default.txt`: `#` is a pixel, `.` is empty space. To change a letter, edit its rows; no code changes are needed.
 
 `--font runes` selects `fonts/runes.txt`, and `--font compact` selects the narrow letters from `fonts/compact.txt`. `--font wide` selects the 5-pixel wide letters from `fonts/wide.txt`.
+
+## Icons
+
+Icons are drawn in `icons.txt` the same way as letters: a name after `=`, then 7 rows of `#` and `.`. An icon takes the text color.
+
+```bash
+python3 glyphtext.py "VIP" --style badge -c orange --icon crown
+```
 
 ## Glyph sheets
 
