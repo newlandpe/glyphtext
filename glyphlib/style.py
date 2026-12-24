@@ -6,6 +6,7 @@ STYLES_DIR = Path(__file__).resolve().parent.parent / "styles"
 COMMON = {"font", "color", "gradient", "shadow", "sheet_top"}
 LETTERS = COMMON | {"rows", "gradient_rows", "highlight", "bevel"}
 SHAPE = COMMON | {"text", "edge_shade", "shape"}
+SHAPE_OPTIONAL = {"text_top", "lower_shade", "tones"}
 
 def style_names():
     return sorted(f.stem for f in STYLES_DIR.glob("*.json"))
@@ -20,7 +21,8 @@ def load_style(name):
     except json.JSONDecodeError as error:
         raise ValueError(f"Broken style {path}: {error}")
     keys = SHAPE if "shape" in style else LETTERS
-    if set(style) != keys:
-        wrong = ", ".join(sorted(set(style) ^ keys))
+    given = set(style) - (SHAPE_OPTIONAL if "shape" in style else set())
+    if given != keys:
+        wrong = ", ".join(sorted(given ^ keys))
         raise ValueError(f"Style {path}: missing or unknown keys: {wrong}")
     return style
