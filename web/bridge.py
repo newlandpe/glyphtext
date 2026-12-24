@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 from glyphlib import sheet
-from glyphlib.font import load_font
+from glyphlib.font import ICONS_FILE, load_font
 from glyphlib.palette import COLORS, parse_color
 from glyphlib.render import render
 from glyphlib.shape import render_shape
@@ -19,17 +19,23 @@ def colors():
 def styles():
     return json.dumps(style_names())
 
-def make_label(text, style_name, color, gradient, edge, spacing, shadow, font):
+def icons():
+    return json.dumps(list(dict.fromkeys(load_font(ICONS_FILE))))
+
+def make_label(text, style_name, color, gradient, edge, spacing, shadow, font, icon=""):
     """edge is "" or two comma separated colors; an empty font means the style's own."""
-    if not text.strip():
-        raise ValueError("Empty text")
     style = load_style(style_name)
+    icon = load_font(ICONS_FILE).get(icon) if "shape" in style else None
+    if not text.strip():
+        if not icon:
+            raise ValueError("Empty text")
+        text = ""
     stops = [parse_color(c) for c in (color, gradient) if c]
     font = load_font(Path("fonts") / f"{font or style['font']}.txt")
     if "shape" not in style:
         return render(text, stops, None, spacing, shadow, font, style)
     edge_stops = [parse_color(c) for c in edge.split(",") if c]
-    return render_shape(text, style, stops, font, spacing, shadow, edge_stops)
+    return render_shape(text, style, stops, font, spacing, shadow, edge_stops, icon)
 
 def has_shape(style_name):
     return "shape" in load_style(style_name)
