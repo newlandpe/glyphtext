@@ -13,7 +13,7 @@ def page_number(path):
     except (IndexError, ValueError):
         return DEFAULT_PAGE
 
-def insert(label, path, cell, out, force=False):
+def insert(label, path, cell, out, force=False, top=TEXT_TOP):
     """Saves the sheet with the label and returns the in-game characters."""
     sheet = Image.open(path).convert("RGBA")
     size = sheet.width // GRID
@@ -28,7 +28,7 @@ def insert(label, path, cell, out, force=False):
     if sheet.crop(box).getbbox() and not force:
         raise ValueError("The cells are occupied. Pick other cells or add --force.")
     tile = Image.new("RGBA", (count * size, size))
-    tile.paste(label, (0, TEXT_TOP * scale))
+    tile.paste(label, (0, top * scale))
     sheet.paste(tile, box[:2])
     sheet.save(out)
     first = page_number(path) * 256 + row * GRID + col
