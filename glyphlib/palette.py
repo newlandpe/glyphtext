@@ -1,16 +1,19 @@
-"""Colors and brightness factors (1.0 is the base color)."""
-COLORS = dict(red="#e32200", orange="#ff8a00", yellow="#ffd30d", lime="#48e000",
-    green="#00e369", aqua="#54fffc", cyan="#13d6ff", blue="#1f8fff", purple="#c814ff",
-    pink="#f046c8", gray="#b4b4b4", white="#f0ffff")
+"""Named colors from colors.json."""
+import json
+from pathlib import Path
 
-HIGHLIGHT = 1.3       # highlight in the top left corner
-TOP = 1.0             # top rows
-MIDDLE = 0.87
-BOTTOM = 0.64
-GRADIENT_BOTTOM = 0.8 # bottom of a letter when a gradient is set
-BEVEL = 0.6           # bevel in the bottom right corner of a stroke
-SHADOW_RIGHT = 0.22
-SHADOW_BELOW = 0.4
+COLORS_FILE = Path(__file__).resolve().parent.parent / "colors.json"
+
+def load_colors(path=COLORS_FILE):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return {"basic": data.get("basic", {}), "sets": data.get("sets", {})}
+    except FileNotFoundError:
+        raise ValueError(f"No colors file: {path}")
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Broken colors file {path}: {error}")
+
+COLORS = load_colors()["basic"]
 
 def parse_color(value):
     code = COLORS.get(value.lower(), value).lstrip("#")
@@ -20,6 +23,23 @@ def parse_color(value):
         return tuple(bytes.fromhex(code))
     except ValueError:
         raise ValueError(f"Unknown color: {value}. Available: {', '.join(COLORS)} or #RRGGBB")
+
+def resolve(name, colors):
+    """Returns the main and edge gradient stops of a color; the edge may be None."""
+    entry = colors["sets"].get(name) or {"top": colors["basic"].get(name.lower(), name)}
+    stops = lambda v: [parse_color(c) for c in ([v] if isinstance(v, str) else v)]
+    return stops(entry["top"]), stops(entry["bottom"]) if "bottom" in entry else None
+
+def save_color(name, stops, path=COLORS_FILE):
+    """Adds or replaces a color set, keeping one color per line."""
+    data = load_colors(path) if Path(path).exists() else {"basic": {}, "sets": {}}
+    codes = ["#" + bytes(c).hex() for c in stops]
+    data["sets"][name] = {"top": codes[0] if len(codes) == 1 else codes}
+    sections = []
+    for section, entries in data.items():
+        lines = ",\n".join(f"    {json.dumps(k)}: {json.dumps(v)}" for k, v in entries.items())
+        sections.append(f"  {json.dumps(section)}: {{\n{lines}\n  }}")
+    Path(path).write_text("{\n" + ",\n".join(sections) + "\n}\n", encoding="utf-8")
 
 def shade(color, factor):
     """Darkens (factor < 1) or lightens (factor > 1) a color."""
