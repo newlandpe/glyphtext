@@ -1,0 +1,15 @@
+{
+  "font": "wide",
+  "color": "#0077b6",
+  "gradient": "horizontal",
+  "text": "#ffffff",
+  "text_top": 0,
+  "edge_shade": 0.7,
+  "shape": {
+    "left":   ["##", "##", "##", "##", "##", "##", "##"],
+    "middle": ["#",  "#",  "#",  "#",  "#",  "#",  "#"],
+    "right":  ["##", "##", "##", "##", "##", "##", "##"]
+  },
+  "shadow": {},
+  "sheet_top": 29
+}
