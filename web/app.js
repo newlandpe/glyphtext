@@ -21,6 +21,11 @@ async function init() {
     $("style").add(option);
   }
   $("style").value = "label";
+  for (const name of JSON.parse(bridge.icons())) {
+    const option = new Option(name, name);
+    show(option, `icon_${name}`);
+    $("icon").add(option);
+  }
   for (const [name, hex] of JSON.parse(bridge.colors())) {
     const button = document.createElement("button");
     button.style.background = hex;
@@ -63,6 +68,7 @@ function update() {
   }
   const shaped = bridge.has_shape($("style").value);
   $("edgeRow").hidden = !shaped;
+  $("iconRow").hidden = !shaped;
   label?.destroy();
   label = null;
   try {
@@ -70,7 +76,7 @@ function update() {
       $("useGradient").checked ? $("gradient").value : undefined,
       shaped && $("useEdge").checked ? `${$("edgeLeft").value},${$("edgeRight").value}` : "",
       Math.min(8, Math.max(0, Math.round(+$("spacing").value) || 0)),
-      $("shadow").checked, $("font").value);
+      $("shadow").checked, $("font").value, $("icon").value);
     URL.revokeObjectURL($("preview").src);
     $("preview").src = URL.createObjectURL(new Blob([pngBytes(1)], { type: "image/png" }));
     $("preview").style.width = `${label.width * 6}px`;
