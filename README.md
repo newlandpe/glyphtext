@@ -51,10 +51,10 @@ A style says how to draw, a color says what to paint it with.
 
 ```bash
 python3 glyphtext.py "Крамниця" --style label -c orange
-python3 glyphtext.py "Модератор" --style pill -c moderator
+python3 glyphtext.py "Модератор" --style pill -c cyan
 
-# save your own color
-python3 glyphtext.py "VIP" --style pill -c "#ffd30d" -g "#ff4000" --save-color vip
+# name a color of your own
+python3 glyphtext.py "VIP" --style pill -c "#35bcbc" --save-color teal
 ```
 
 Each style is a file in `styles/`. Copy one, edit it and pass its name (or path) to `--style`. All keys of the copied style are required.
@@ -70,9 +70,9 @@ Each style is a file in `styles/`. Copy one, edit it and pass its name (or path)
 | `highlight`, `bevel` | brightness of the top left pixel and of the stroke corners |
 | `shape` | `left`, `middle`, `right` rows: `#` main color, `=` edge, `.` empty. `middle` is repeated |
 | `text` | text color on a shape |
-| `edge_shade` | edge brightness for colors without `bottom` |
+| `edge_shade` | brightness of the edge |
 
-The keys from `rows` to `bevel` are for letter styles, the last three for shapes. Colors live in `colors.json`: `basic` colors and `sets`, which may define `bottom` for the edge.
+The keys from `rows` to `bevel` are for letter styles, the last three for shapes. Named colors live in `colors.json`. Any color works with any style.
 
 ## Web interface
 
