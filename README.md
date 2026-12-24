@@ -31,7 +31,7 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 
 | Option | Description |
 |---|---|
-| `--style` | `label` (default), `pill` or a path to a `.json` file |
+| `--style` | `label` (default), `pill`, `badge` or a path to a `.json` file |
 | `-c`, `--color` | name from `colors.json` or `#RRGGBB` (default: set by the style) |
 | `-g`, `--gradient` | second color of the gradient |
 | `-o`, `--out` | output file |
@@ -43,7 +43,7 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 | `--cell` | row and column of the cell in hex, e.g. `A3` |
 | `--force` | overwrite occupied cells |
 
-Colors: `red`, `orange`, `yellow`, `lime`, `green`, `aqua`, `cyan`, `blue`, `purple`, `pink`, `gray`, `white`.
+Colors: `red`, `orange`, `yellow`, `lime`, `green`, `aqua`, `cyan`, `blue`, `purple`, `pink`, `gray`, `white`. For the `badge` style: `player`, `pro`, `platinum`, `ruby`, `elite`, `ultimate`, `helper`, `trial`, `mod`, `admin`, `owner`.
 
 ## Styles and colors
 
@@ -71,9 +71,12 @@ Each style is a file in `styles/`. Copy one, edit it and pass its name (or path)
 | `sheet_top` | offset from the top of a glyph sheet cell |
 | `rows`, `gradient_rows` | brightness of the 7 letter rows, without and with a gradient |
 | `highlight`, `bevel` | brightness of the top left pixel and of the stroke corners |
-| `shape` | `left`, `middle`, `right` rows: `#` main color, `=` edge, `.` empty. `middle` is repeated |
+| `shape` | `left`, `middle`, `right` rows: `#` main color, `-` lower face, `=` edge, `.` empty. `middle` is repeated |
 | `text` | text color on a shape |
 | `edge_shade` | brightness of the edge |
+| `text_top` | optional: rows between the top of a shape and the letters |
+| `lower_shade` | optional: brightness of the `-` face |
+| `tones` | optional: exact lower face and edge colors for a main color |
 
 The keys from `rows` to `bevel` are for letter styles, the last three for shapes. Named colors live in `colors.json`. Any color works with any style.
 
