@@ -14,6 +14,13 @@ async function init() {
   }
   py.runPython("import sys; sys.path.insert(0, '.')");
   bridge = py.pyimport("bridge");
+  for (const name of JSON.parse(bridge.styles())) {
+    const option = new Option(name, name);
+    // A style without a translation keeps its file name.
+    if (t(`style_${name}`) !== `style_${name}`) show(option, `style_${name}`);
+    $("style").add(option);
+  }
+  $("style").value = "label";
   for (const [name, hex] of JSON.parse(bridge.colors())) {
     const button = document.createElement("button");
     button.style.background = hex;
@@ -54,11 +61,14 @@ function update() {
   for (const button of $("swatches").children) {
     button.setAttribute("aria-pressed", button.dataset.hex === $("color").value);
   }
+  const shaped = bridge.has_shape($("style").value);
+  $("edgeRow").hidden = !shaped;
   label?.destroy();
   label = null;
   try {
-    label = bridge.make_label($("text").value, $("color").value,
+    label = bridge.make_label($("text").value, $("style").value, $("color").value,
       $("useGradient").checked ? $("gradient").value : undefined,
+      shaped && $("useEdge").checked ? `${$("edgeLeft").value},${$("edgeRight").value}` : "",
       Math.min(8, Math.max(0, Math.round(+$("spacing").value) || 0)),
       $("shadow").checked, $("font").value);
     URL.revokeObjectURL($("preview").src);
@@ -132,7 +142,8 @@ $("insert").onclick = () => {
   }
   try {
     const data = py.toPy(sheetData);
-    const proxy = bridge.insert(label, data, sheetName, $("cell").value, $("force").checked);
+    const proxy = bridge.insert(label, data, sheetName, $("cell").value,
+      $("force").checked, $("style").value);
     const [bytes, chars] = proxy.toJs();
     proxy.destroy();
     data.destroy();
