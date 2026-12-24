@@ -5,6 +5,7 @@ import argparse
 from PIL import Image
 
 from glyphlib import sheet
+from glyphlib.font import DEFAULT_FONT, load_font
 from glyphlib.palette import parse_color
 from glyphlib.render import render
 
@@ -15,6 +16,8 @@ def main():
     p.add_argument("-g", "--gradient", help="second (bottom) color")
     p.add_argument("-o", "--out", help="output PNG")
     p.add_argument("-s", "--scale", type=int, default=1, help="scale of the standalone PNG")
+    p.add_argument("--font", default=DEFAULT_FONT.stem,
+                   choices=sorted(f.stem for f in DEFAULT_FONT.parent.glob("*.txt")))
     p.add_argument("--spacing", type=int, default=0)
     p.add_argument("--no-shadow", action="store_true")
     p.add_argument("--into", help="glyph sheet, e.g. glyph_E0.png")
@@ -30,7 +33,8 @@ def main():
 
 def run(parser, args):
     bottom = parse_color(args.gradient) if args.gradient else None
-    label = render(args.text, parse_color(args.color), bottom, args.spacing, not args.no_shadow)
+    font = load_font(DEFAULT_FONT.with_name(f"{args.font}.txt"))
+    label = render(args.text, parse_color(args.color), bottom, args.spacing, not args.no_shadow, font)
     if not args.into:
         out = args.out or "label.png"
         size = (label.width * args.scale, label.height * args.scale)
