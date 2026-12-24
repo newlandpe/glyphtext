@@ -1,6 +1,6 @@
 {
   "font": "compact",
-  "color": "player",
+  "color": "gray",
   "gradient": "horizontal",
   "text": "#ffffff",
   "edge_shade": 0.8,
