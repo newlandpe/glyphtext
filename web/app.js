@@ -22,9 +22,8 @@ async function init() {
   }
   $("style").value = "label";
   for (const name of JSON.parse(bridge.icons())) {
-    const option = new Option(name, name);
-    show(option, `icon_${name}`);
-    $("icon").add(option);
+    // Names come from icons.txt, so own icons need no translation.
+    $("icon").add(new Option(name, name));
   }
   for (const [name, hex] of JSON.parse(bridge.colors())) {
     const button = document.createElement("button");
