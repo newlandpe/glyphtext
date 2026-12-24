@@ -31,11 +31,12 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 
 | Option | Description |
 |---|---|
-| `-c`, `--color` | color name or `#RRGGBB` (default: `orange`) |
-| `-g`, `--gradient` | bottom color of the gradient |
+| `--style` | `label` (default), `pill` or a path to a `.json` file |
+| `-c`, `--color` | name from `colors.json` or `#RRGGBB` (default: set by the style) |
+| `-g`, `--gradient` | second color of the gradient |
 | `-o`, `--out` | output file |
 | `-s`, `--scale` | scale of the standalone PNG |
-| `--font` | `default`, `runes` or `compact` (default: `default`) |
+| `--font` | `default`, `runes` or `compact` (default: set by the style) |
 | `--spacing` | extra space between letters, in pixels |
 | `--no-shadow` | disable the shadow |
 | `--into` | glyph sheet to insert the label into |
@@ -44,30 +45,34 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 
 Colors: `red`, `orange`, `yellow`, `lime`, `green`, `aqua`, `cyan`, `blue`, `purple`, `pink`, `gray`, `white`.
 
-## Plates
+## Styles and colors
+
+A style says how to draw, a color says what to paint it with.
 
 ```bash
-python3 glyphtext.py "Модератор" --plate moderator -s 8 -o mod.png
+python3 glyphtext.py "Крамниця" --style label -c orange
+python3 glyphtext.py "Модератор" --style pill -c moderator
 
-# make your own style from an existing one and save it
-python3 glyphtext.py "VIP" --plate player -c "#ffd30d" -g "#ff4000" --save-style vip
-
-# insert a plate into a glyph sheet
-python3 glyphtext.py "VIP" --plate vip --into glyph_E8.png --cell 20
+# save your own color
+python3 glyphtext.py "VIP" --style pill -c "#ffd30d" -g "#ff4000" --save-color vip
 ```
 
-Styles live in `styles.json`, one per line. Only `top` is required:
+Each style is a file in `styles/`. Copy one, edit it and pass its name (or path) to `--style`. All keys of the copied style are required.
 
-| Key | Description | Default |
-|---|---|---|
-| `top` | a color, or a list of colors for a left to right gradient | |
-| `bottom` | bottom edge and text shadow | darker `top` |
-| `text` | text color | `#ffffff` |
-| `padding` | space left and right of the text, in pixels | `4` |
-| `rounded` | cut the top corners | `true` |
-| `font` | font from `fonts/`, it has to fit a plate | `compact` |
+| Key | Description |
+|---|---|
+| `font` | font from `fonts/` |
+| `color` | color used without `-c` |
+| `gradient` | `vertical` or `horizontal` |
+| `shadow` | `right` and `below`: brightness for letters, `"edge"` for shapes |
+| `sheet_top` | offset from the top of a glyph sheet cell |
+| `rows`, `gradient_rows` | brightness of the 7 letter rows, without and with a gradient |
+| `highlight`, `bevel` | brightness of the top left pixel and of the stroke corners |
+| `shape` | `left`, `middle`, `right` rows: `#` main color, `=` edge, `.` empty. `middle` is repeated |
+| `text` | text color on a shape |
+| `edge_shade` | edge brightness for colors without `bottom` |
 
-Use `--styles my.json` to keep your styles in a separate file. Plates have no web interface yet.
+The keys from `rows` to `bevel` are for letter styles, the last three for shapes. Colors live in `colors.json`: `basic` colors and `sets`, which may define `bottom` for the edge.
 
 ## Web interface
 
