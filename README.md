@@ -31,7 +31,7 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 
 | Option | Description |
 |---|---|
-| `--style` | `label` (default), `pill`, `badge` or a path to a `.json` file |
+| `--style` | `label` (default), `pill`, `badge`, `tag` or a path to a `.json` file |
 | `-c`, `--color` | name from `colors.json` or `#RRGGBB` (default: set by the style) |
 | `-g`, `--gradient` | second color of the gradient |
 | `-o`, `--out` | output file |
@@ -53,6 +53,7 @@ A style says how to draw, a color says what to paint it with.
 ```bash
 python3 glyphtext.py "Крамниця" --style label -c orange
 python3 glyphtext.py "Модератор" --style pill -c cyan
+python3 glyphtext.py "Спонсор" --style tag
 
 # separate gradients for the face and the bottom edge
 python3 glyphtext.py "YouTuber" --style pill -c "#cab9fc" -g "#ca6db0" -e "#099eef" "#ec52a3"
