@@ -6,7 +6,7 @@ STYLES_DIR = Path(__file__).resolve().parent.parent / "styles"
 COMMON = {"font", "color", "gradient", "shadow", "sheet_top"}
 LETTERS = COMMON | {"rows", "gradient_rows", "highlight", "bevel"}
 SHAPE = COMMON | {"text", "edge_shade", "shape"}
-SHAPE_OPTIONAL = {"text_top", "lower_shade", "tones"}
+SHAPE_OPTIONAL = {"text_top", "lower_shade"}
 
 def style_names():
     return sorted(f.stem for f in STYLES_DIR.glob("*.json"))
