@@ -53,6 +53,9 @@ A style says how to draw, a color says what to paint it with.
 python3 glyphtext.py "Крамниця" --style label -c orange
 python3 glyphtext.py "Модератор" --style pill -c cyan
 
+# separate gradients for the face and the bottom edge
+python3 glyphtext.py "YouTuber" --style pill -c "#cab9fc" -g "#ca6db0" -e "#099eef" "#ec52a3"
+
 # name a color of your own
 python3 glyphtext.py "VIP" --style pill -c "#35bcbc" --save-color teal
 ```
