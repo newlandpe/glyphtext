@@ -22,16 +22,11 @@ def render_shape(text, style, top, font, spacing=0, shadow=True,
     padding, end = len(shape["left"][0]), len(shape["right"][0])
     width = padding + text_width + end
     image = Image.new("RGBA", (width, len(shape["left"])))
-    tones = {parse_color(main): [parse_color(c) for c in pair]
-             for main, pair in style.get("tones", {}).items()}
+    def darkened(factor):
+        return [tuple(round(v * factor) for v in c) for c in top]
 
-    def derived(index, factor):
-        """A hand picked tone of each color, or the color darkened."""
-        return [tones[c][index] if c in tones
-                else tuple(round(v * factor) for v in c) for c in top]
-
-    lower = derived(0, style.get("lower_shade", 1))
-    edge = edge or derived(1, style["edge_shade"])
+    lower = darkened(style.get("lower_shade", 1))
+    edge = edge or darkened(style["edge_shade"])
 
     def color(stops, x, y):
         horizontal = style["gradient"] == "horizontal"
