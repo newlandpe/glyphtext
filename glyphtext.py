@@ -39,7 +39,7 @@ def main():
         p.error("empty text")
     try:
         run(p, a)
-    except ValueError as error:
+    except (OSError, ValueError) as error:
         raise SystemExit(str(error))
 
 def run(parser, args):
