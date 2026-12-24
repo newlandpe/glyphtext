@@ -18,6 +18,8 @@ def main():
                    help=f"{', '.join(style_names())} or a path to a .json file")
     p.add_argument("-c", "--color", help="name from colors.json or #RRGGBB")
     p.add_argument("-g", "--gradient", help="second color of a gradient")
+    p.add_argument("-e", "--edge", nargs="+", metavar="COLOR",
+                   help="bottom edge of a shape; two colors make a gradient")
     p.add_argument("--colors", default=COLORS_FILE, help="colors file (default: colors.json)")
     p.add_argument("--save-color", metavar="NAME", help="save the -c color under a name")
     p.add_argument("-o", "--out", help="output PNG")
@@ -42,11 +44,14 @@ def run(parser, args):
     style = load_style(args.style)
     colors = load_colors(args.colors)
     top = [parse_color(c, colors) for c in (args.color or style["color"], args.gradient) if c]
+    edge = [parse_color(c, colors) for c in args.edge or []]
+    if edge and "shape" not in style:
+        parser.error("--edge works only with shape styles")
     name = args.font or style["font"]
     font = load_font(DEFAULT_FONT.with_name(f"{name}.txt"))
     shadow = not args.no_shadow
     if "shape" in style:
-        label = render_shape(args.text, style, top, font, args.spacing, shadow)
+        label = render_shape(args.text, style, top, font, args.spacing, shadow, edge)
     else:
         label = render(args.text, top, None, args.spacing, shadow, font, style)
     if args.save_color:  # only after a successful render
