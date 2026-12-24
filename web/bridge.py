@@ -9,17 +9,30 @@ from glyphlib import sheet
 from glyphlib.font import load_font
 from glyphlib.palette import COLORS, parse_color
 from glyphlib.render import render
+from glyphlib.shape import render_shape
+from glyphlib.style import load_style, style_names
 
 def colors():
     """JSON keeps the order and does not depend on Pyodide's dict conversion."""
     return json.dumps(list(COLORS.items()))
 
-def make_label(text, color, gradient, spacing, shadow, font):
+def styles():
+    return json.dumps(style_names())
+
+def make_label(text, style_name, color, gradient, edge, spacing, shadow, font):
+    """edge is "" or two comma separated colors; an empty font means the style's own."""
     if not text.strip():
         raise ValueError("Empty text")
-    bottom = parse_color(gradient) if gradient else None
-    return render(text, parse_color(color), bottom, spacing, shadow,
-                  load_font(Path("fonts") / f"{font}.txt"))
+    style = load_style(style_name)
+    stops = [parse_color(c) for c in (color, gradient) if c]
+    font = load_font(Path("fonts") / f"{font or style['font']}.txt")
+    if "shape" not in style:
+        return render(text, stops, None, spacing, shadow, font, style)
+    edge_stops = [parse_color(c) for c in edge.split(",") if c]
+    return render_shape(text, style, stops, font, spacing, shadow, edge_stops)
+
+def has_shape(style_name):
+    return "shape" in load_style(style_name)
 
 def png(label, scale):
     size = (label.width * scale, label.height * scale)
@@ -27,10 +40,11 @@ def png(label, scale):
     label.resize(size, Image.NEAREST).save(buffer, "PNG")
     return buffer.getvalue()
 
-def insert(label, data, name, cell, force):
+def insert(label, data, name, cell, force, style_name):
     """Return the updated sheet bytes and the in-game characters."""
     # The file name is kept because it defines the glyph page (glyph_E1.png).
     path = Path("/tmp") / Path(name).name
     path.write_bytes(data)
-    chars = sheet.insert(label, path, cell, path, force)
+    chars = sheet.insert(label, path, cell, path, force,
+                         load_style(style_name)["sheet_top"])
     return path.read_bytes(), chars
