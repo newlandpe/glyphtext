@@ -11,7 +11,7 @@ SITE = ROOT / "_site"
 shutil.rmtree(SITE, ignore_errors=True)
 SITE.mkdir()
 files = sorted([*ROOT.glob("glyphlib/*.py"), *ROOT.glob("fonts/*.txt"),
-                *ROOT.glob("styles/*.json"), ROOT / "colors.json"])
+                *ROOT.glob("styles/*.json"), ROOT / "colors.json", ROOT / "icons.txt"])
 names = [f.relative_to(ROOT).as_posix() for f in files]
 for source, name in zip(files, names):
     (SITE / name).parent.mkdir(exist_ok=True)
