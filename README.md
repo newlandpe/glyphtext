@@ -44,6 +44,31 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 
 Colors: `red`, `orange`, `yellow`, `lime`, `green`, `aqua`, `cyan`, `blue`, `purple`, `pink`, `gray`, `white`.
 
+## Plates
+
+```bash
+python3 glyphtext.py "Модератор" --plate moderator -s 8 -o mod.png
+
+# make your own style from an existing one and save it
+python3 glyphtext.py "VIP" --plate player -c "#ffd30d" -g "#ff4000" --save-style vip
+
+# insert a plate into a glyph sheet
+python3 glyphtext.py "VIP" --plate vip --into glyph_E8.png --cell 20
+```
+
+Styles live in `styles.json`, one per line. Only `top` is required:
+
+| Key | Description | Default |
+|---|---|---|
+| `top` | a color, or a list of colors for a left to right gradient | |
+| `bottom` | bottom edge and text shadow | darker `top` |
+| `text` | text color | `#ffffff` |
+| `padding` | space left and right of the text, in pixels | `4` |
+| `rounded` | cut the top corners | `true` |
+| `font` | font from `fonts/`, it has to fit a plate | `compact` |
+
+Use `--styles my.json` to keep your styles in a separate file. Plates have no web interface yet.
+
 ## Web interface
 
 The same code runs in the browser through [Pyodide](https://pyodide.org). To try it locally:
