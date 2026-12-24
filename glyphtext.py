@@ -6,7 +6,7 @@ from PIL import Image
 
 from glyphlib import sheet
 from glyphlib.font import DEFAULT_FONT, load_font
-from glyphlib.palette import COLORS_FILE, load_colors, resolve, save_color
+from glyphlib.palette import COLORS_FILE, load_colors, parse_color, save_color
 from glyphlib.render import render
 from glyphlib.shape import render_shape
 from glyphlib.style import load_style, style_names
@@ -19,7 +19,7 @@ def main():
     p.add_argument("-c", "--color", help="name from colors.json or #RRGGBB")
     p.add_argument("-g", "--gradient", help="second color of a gradient")
     p.add_argument("--colors", default=COLORS_FILE, help="colors file (default: colors.json)")
-    p.add_argument("--save-color", metavar="NAME", help="save -c and -g under a name")
+    p.add_argument("--save-color", metavar="NAME", help="save the -c color under a name")
     p.add_argument("-o", "--out", help="output PNG")
     p.add_argument("-s", "--scale", type=int, default=1, help="scale of the standalone PNG")
     p.add_argument("--font", choices=sorted(f.stem for f in DEFAULT_FONT.parent.glob("*.txt")))
@@ -37,22 +37,20 @@ def main():
         raise SystemExit(str(error))
 
 def run(parser, args):
-    if args.save_color and not args.color:
-        parser.error("--save-color requires -c")
+    if args.save_color and (not args.color or args.gradient):
+        parser.error("--save-color requires -c without -g")
     style = load_style(args.style)
     colors = load_colors(args.colors)
-    top, bottom = resolve(args.color or style["color"], colors)
-    if args.gradient:
-        top, bottom = [top[0], resolve(args.gradient, colors)[0][0]], None
+    top = [parse_color(c, colors) for c in (args.color or style["color"], args.gradient) if c]
     name = args.font or style["font"]
     font = load_font(DEFAULT_FONT.with_name(f"{name}.txt"))
     shadow = not args.no_shadow
     if "shape" in style:
-        label = render_shape(args.text, style, top, bottom, font, args.spacing, shadow)
+        label = render_shape(args.text, style, top, font, args.spacing, shadow)
     else:
         label = render(args.text, top, None, args.spacing, shadow, font, style)
     if args.save_color:  # only after a successful render
-        save_color(args.save_color, top, args.colors)
+        save_color(args.save_color, top[0], args.colors)
     if not args.into:
         out = args.out or "label.png"
         size = (label.width * args.scale, label.height * args.scale)
