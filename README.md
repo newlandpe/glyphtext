@@ -39,6 +39,7 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 | `--font` | `default`, `runes`, `compact` or `wide` (default: set by the style) |
 | `--icon` | icon from `icons.txt` before the text, shape styles only; use `""` as text for the icon alone |
 | `--spacing` | extra space between letters, in pixels |
+| `--shadow` | `right` or `below`: letter shadow, shape styles only |
 | `--no-shadow` | disable the shadow |
 | `--into` | glyph sheet to insert the label into |
 | `--cell` | row and column of the cell in hex, e.g. `A3` |
