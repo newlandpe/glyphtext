@@ -103,7 +103,19 @@ Icons are drawn in `icons.txt` the same way as letters: a name after `=`, then 7
 
 ```bash
 python3 glyphtext.py "VIP" --style badge -c orange --icon crown
+
+# rank badge, as in the chat below
+python3 glyphtext.py "Admin" --style badge -c blue --icon wrench -o admin.png
+
+# icon alone
+python3 glyphtext.py "" --style badge -c blue --icon shield -o shield.png
 ```
+
+Available icons: `bolt`, `check`, `coin`, `crown`, `diamond`, `flame`, `hammer`, `heart`, `pickaxe`, `play`, `shield`, `skull`, `star`, `sword`, `wrench`.
+
+Badges with icons in the in-game chat:
+
+![Rank badges with icons in the Minecraft chat](icons-preview.png)
 
 ## Glyph sheets
 
