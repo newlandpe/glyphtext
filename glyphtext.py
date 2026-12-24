@@ -28,7 +28,10 @@ def main():
     p.add_argument("--icon", choices=sorted(load_font(ICONS_FILE)),
                    help="icon before the text; text may be \"\"")
     p.add_argument("--spacing", type=int, default=0)
-    p.add_argument("--no-shadow", action="store_true")
+    shadows = p.add_mutually_exclusive_group()
+    shadows.add_argument("--shadow", choices=("right", "below"),
+                         help="shadow side, shape styles only")
+    shadows.add_argument("--no-shadow", action="store_true")
     p.add_argument("--into", help="glyph sheet, e.g. glyph_E0.png")
     p.add_argument("--cell", help="cell: row and column in hex, e.g. A3")
     p.add_argument("--force", action="store_true", help="overwrite occupied cells")
@@ -53,6 +56,10 @@ def run(parser, args):
         parser.error("--edge works only with shape styles")
     if args.icon and "shape" not in style:
         parser.error("--icon works only with shape styles")
+    if args.shadow:
+        if "shape" not in style:
+            parser.error("--shadow works only with shape styles")
+        style["shadow"] = {args.shadow: "edge"}
     name = args.font or style["font"]
     font = load_font(DEFAULT_FONT.with_name(f"{name}.txt"))
     shadow = not args.no_shadow
