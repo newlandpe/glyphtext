@@ -6,9 +6,10 @@ from .palette import parse_color
 from .render import glyphs_for, layout, mix
 
 def render_shape(text, style, top, font, spacing=0, shadow=True,
-                 edge=None):
+                 edge=None, icon=None):
     """'#' in the shape is the main color, '-' is the lower face, '=' is the edge,
-    '.' is empty."""
+    '.' is empty.
+    icon is a glyph from icons.txt, drawn before the text."""
     glyphs = glyphs_for(text, font)
     pixels, text_width = set(), 0
     for offset, glyph in zip(layout(glyphs, spacing), glyphs):
@@ -19,8 +20,18 @@ def render_shape(text, style, top, font, spacing=0, shadow=True,
         raise ValueError("This font is too tall for the shape, use the compact font.")
 
     shape = style["shape"]
+    mark_pixels, content_width = set(), text_width
+    if icon:
+        top_row = (len(shape["left"]) - len(icon.body)) // 2
+        if top_row < 1:
+            raise ValueError("This shape is too low for an icon, use the badge style.")
+        mark_pixels = {(x, top_row + y) for y, row in enumerate(icon.body)
+                       for x, mark in enumerate(row) if mark == "#"}
+        indent = icon.width + 2 if text_width else icon.width  # 2px before the text
+        pixels = {(indent + x, y) for x, y in pixels}
+        content_width = indent + text_width
     padding, end = len(shape["left"][0]), len(shape["right"][0])
-    width = padding + text_width + end
+    width = padding + content_width + end
     image = Image.new("RGBA", (width, len(shape["left"])))
     def darkened(factor):
         return [tuple(round(v * factor) for v in c) for c in top]
@@ -35,13 +46,14 @@ def render_shape(text, style, top, font, spacing=0, shadow=True,
 
     for y, (left, middle, right) in enumerate(zip(shape["left"], shape["middle"],
                                                   shape["right"])):
-        row = left + (middle * text_width)[:text_width] + right
+        row = left + (middle * content_width)[:content_width] + right
         for x, mark in enumerate(row):
             if mark != ".":
                 stops = {"=": edge, "-": lower}.get(mark, top)
                 image.putpixel((x, y), color(stops, x, y))
 
     letters = {(x + padding, y + text_top) for x, y in pixels if x + padding < width}
+    letters |= {(x + padding, y) for x, y in mark_pixels}
     if shadow:
         for x, y in letters:
             for side, spot in (("right", (x + 1, y)), ("below", (x, y + 1))):
