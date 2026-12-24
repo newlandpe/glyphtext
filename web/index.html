@@ -13,14 +13,20 @@
   <select id="language" aria-label="Language" data-i18n-aria-label="language"></select>
   <section class="panel">
     <label><span data-i18n="labelText">Label text</span> <input id="text" value="Shop" data-i18n-value="sample" maxlength="64"></label>
+    <label><span data-i18n="style">Style</span> <select id="style"></select></label>
     <div id="swatches" role="group" aria-label="Color" data-i18n-aria-label="color"></div>
     <div class="row">
       <label><span data-i18n="customColor">Custom color</span> <input type="color" id="color" value="#ff8a00"></label>
       <label class="check"><input type="checkbox" id="useGradient"> <span data-i18n="gradient">Gradient</span></label>
-      <label><span data-i18n="bottomColor">Bottom color</span> <input type="color" id="gradient" value="#ff4000"></label>
+      <label><span data-i18n="secondColor">Second color</span> <input type="color" id="gradient" value="#ff4000"></label>
+    </div>
+    <div class="row" id="edgeRow" hidden>
+      <label class="check"><input type="checkbox" id="useEdge"> <span data-i18n="ownEdge">Own edge color</span></label>
+      <label><span data-i18n="edgeLeft">Edge, left</span> <input type="color" id="edgeLeft" value="#099eef"></label>
+      <label><span data-i18n="edgeRight">Edge, right</span> <input type="color" id="edgeRight" value="#ec52a3"></label>
     </div>
     <div class="row">
-      <label><span data-i18n="font">Font</span> <select id="font"><option value="default" data-i18n="fontDefault">Default</option><option value="runes" data-i18n="fontRunes">Runes</option><option value="compact" data-i18n="fontCompact">Compact</option></select></label>
+      <label><span data-i18n="font">Font</span> <select id="font"><option value="" data-i18n="fontAuto">From style</option><option value="default" data-i18n="fontDefault">Default</option><option value="runes" data-i18n="fontRunes">Runes</option><option value="compact" data-i18n="fontCompact">Compact</option></select></label>
       <label><span data-i18n="spacing">Spacing</span> <input type="number" id="spacing" value="0" min="0" max="8"></label>
       <label><span data-i18n="scale">Scale</span> <input type="number" id="scale" value="8" min="1" max="32"></label>
       <label class="check"><input type="checkbox" id="shadow" checked> <span data-i18n="shadow">Shadow</span></label>
