@@ -68,6 +68,7 @@ function update() {
   const shaped = bridge.has_shape($("style").value);
   $("edgeRow").hidden = !shaped;
   $("iconRow").hidden = !shaped;
+  $("shadowRow").hidden = !shaped;
   label?.destroy();
   label = null;
   try {
@@ -75,7 +76,8 @@ function update() {
       $("useGradient").checked ? $("gradient").value : undefined,
       shaped && $("useEdge").checked ? `${$("edgeLeft").value},${$("edgeRight").value}` : "",
       Math.min(8, Math.max(0, Math.round(+$("spacing").value) || 0)),
-      $("shadow").checked, $("font").value, $("icon").value);
+      $("shadow").checked, $("font").value, $("icon").value,
+      $("shadowSide").value);
     URL.revokeObjectURL($("preview").src);
     $("preview").src = URL.createObjectURL(new Blob([pngBytes(1)], { type: "image/png" }));
     $("preview").style.width = `${label.width * 6}px`;

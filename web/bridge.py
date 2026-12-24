@@ -22,7 +22,8 @@ def styles():
 def icons():
     return json.dumps(list(dict.fromkeys(load_font(ICONS_FILE))))
 
-def make_label(text, style_name, color, gradient, edge, spacing, shadow, font, icon=""):
+def make_label(text, style_name, color, gradient, edge, spacing, shadow, font, icon="",
+               shadow_side=""):
     """edge is "" or two comma separated colors; an empty font means the style's own."""
     style = load_style(style_name)
     icon = load_font(ICONS_FILE).get(icon) if "shape" in style else None
@@ -30,6 +31,8 @@ def make_label(text, style_name, color, gradient, edge, spacing, shadow, font, i
         if not icon:
             raise ValueError("Empty text")
         text = ""
+    if shadow_side and "shape" in style:
+        style["shadow"] = {shadow_side: "edge"}
     stops = [parse_color(c) for c in (color, gradient) if c]
     font = load_font(Path("fonts") / f"{font or style['font']}.txt")
     if "shape" not in style:
