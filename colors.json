@@ -10,5 +10,16 @@
   "purple": "#c814ff",
   "pink": "#f046c8",
   "gray": "#b4b4b4",
-  "white": "#f0ffff"
+  "white": "#f0ffff",
+  "player": "#918d97",
+  "pro": "#9ce844",
+  "platinum": "#51b4ea",
+  "ruby": "#f7558d",
+  "elite": "#da7db2",
+  "ultimate": "#c94bd4",
+  "helper": "#3df4b7",
+  "trial": "#fea84f",
+  "mod": "#ee8e14",
+  "admin": "#ed6f35",
+  "owner": "#c0363d"
 }
