@@ -7,6 +7,8 @@ ACCENT_ROWS = 2     # space above a letter (Й, Ї, Ё, Ґ)
 DESCENDER_ROWS = 1  # space below a letter (Ц, Щ, Д)
 LINE_HEIGHT = ACCENT_ROWS + BODY_HEIGHT + DESCENDER_ROWS
 DEFAULT_FONT = Path(__file__).resolve().parent.parent / "fonts" / "default.txt"
+# Icons are written like a font, with a name instead of characters.
+ICONS_FILE = DEFAULT_FONT.parent.parent / "icons.txt"
 
 @dataclass
 class Glyph:
