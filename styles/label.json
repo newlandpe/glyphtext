@@ -1,0 +1,11 @@
+{
+  "font": "default",
+  "color": "orange",
+  "gradient": "vertical",
+  "rows": [1.0, 1.0, 0.87, 0.87, 0.87, 0.64, 0.64],
+  "gradient_rows": [1.0, 1.0, 1.0, 1.0, 1.0, 0.8, 0.8],
+  "highlight": 1.3,
+  "bevel": 0.6,
+  "shadow": {"right": 0.22, "below": 0.4},
+  "sheet_top": 26
+}
