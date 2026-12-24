@@ -5,7 +5,8 @@ from .font import ACCENT_ROWS, BODY_HEIGHT
 from .palette import parse_color
 from .render import glyphs_for, layout, mix
 
-def render_shape(text, style, top, font, spacing=0, shadow=True):
+def render_shape(text, style, top, font, spacing=0, shadow=True,
+                 edge=None):
     """'#' in the shape is the main color, '=' is the edge color, '.' is empty."""
     glyphs = glyphs_for(text, font)
     pixels, text_width = set(), 0
@@ -19,7 +20,7 @@ def render_shape(text, style, top, font, spacing=0, shadow=True):
     padding, end = len(shape["left"][0]), len(shape["right"][0])
     width = padding + text_width + end
     image = Image.new("RGBA", (width, len(shape["left"])))
-    edge = [tuple(round(v * style["edge_shade"]) for v in c) for c in top]
+    edge = edge or [tuple(round(v * style["edge_shade"]) for v in c) for c in top]
 
     def color(stops, x, y):
         horizontal = style["gradient"] == "horizontal"
