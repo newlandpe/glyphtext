@@ -5,7 +5,7 @@ import argparse
 from PIL import Image
 
 from glyphlib import sheet
-from glyphlib.font import DEFAULT_FONT, load_font
+from glyphlib.font import DEFAULT_FONT, ICONS_FILE, load_font
 from glyphlib.palette import COLORS_FILE, load_colors, parse_color, save_color
 from glyphlib.render import render
 from glyphlib.shape import render_shape
@@ -25,6 +25,8 @@ def main():
     p.add_argument("-o", "--out", help="output PNG")
     p.add_argument("-s", "--scale", type=int, default=1, help="scale of the standalone PNG")
     p.add_argument("--font", choices=sorted(f.stem for f in DEFAULT_FONT.parent.glob("*.txt")))
+    p.add_argument("--icon", choices=sorted(load_font(ICONS_FILE)),
+                   help="icon before the text; text may be \"\"")
     p.add_argument("--spacing", type=int, default=0)
     p.add_argument("--no-shadow", action="store_true")
     p.add_argument("--into", help="glyph sheet, e.g. glyph_E0.png")
@@ -32,6 +34,8 @@ def main():
     p.add_argument("--force", action="store_true", help="overwrite occupied cells")
     a = p.parse_args()
     if not a.text.strip():
+        a.text = ""
+    if not a.text and not a.icon:
         p.error("empty text")
     try:
         run(p, a)
@@ -47,11 +51,14 @@ def run(parser, args):
     edge = [parse_color(c, colors) for c in args.edge or []]
     if edge and "shape" not in style:
         parser.error("--edge works only with shape styles")
+    if args.icon and "shape" not in style:
+        parser.error("--icon works only with shape styles")
     name = args.font or style["font"]
     font = load_font(DEFAULT_FONT.with_name(f"{name}.txt"))
     shadow = not args.no_shadow
     if "shape" in style:
-        label = render_shape(args.text, style, top, font, args.spacing, shadow, edge)
+        label = render_shape(args.text, style, top, font, args.spacing, shadow, edge,
+                             load_font(ICONS_FILE).get(args.icon))
     else:
         label = render(args.text, top, None, args.spacing, shadow, font, style)
     if args.save_color:  # only after a successful render
