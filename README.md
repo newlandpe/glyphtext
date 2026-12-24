@@ -43,7 +43,7 @@ python3 glyphtext.py "Крамниця" -c cyan --into glyph_E0.png --cell 31
 | `--cell` | row and column of the cell in hex, e.g. `A3` |
 | `--force` | overwrite occupied cells |
 
-Colors: `red`, `orange`, `yellow`, `lime`, `green`, `aqua`, `cyan`, `blue`, `purple`, `pink`, `gray`, `white`. For the `badge` style: `player`, `pro`, `platinum`, `ruby`, `elite`, `ultimate`, `helper`, `trial`, `mod`, `admin`, `owner`.
+Colors: `red`, `orange`, `yellow`, `lime`, `green`, `aqua`, `cyan`, `blue`, `purple`, `pink`, `gray`, `white`.
 
 ## Styles and colors
 
@@ -76,7 +76,6 @@ Each style is a file in `styles/`. Copy one, edit it and pass its name (or path)
 | `edge_shade` | brightness of the edge |
 | `text_top` | optional: rows between the top of a shape and the letters |
 | `lower_shade` | optional: brightness of the `-` face |
-| `tones` | optional: exact lower face and edge colors for a main color |
 
 The keys from `rows` to `bevel` are for letter styles, the last three for shapes. Named colors live in `colors.json`. Any color works with any style.
 
